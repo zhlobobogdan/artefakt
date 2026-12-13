@@ -1457,7 +1457,7 @@ async function onPos(p){
   if(c.accuracy>60&&nav.good&&Date.now()-nav.good<20000)return;
   if(c.accuracy<=60)nav.good=Date.now();
   nav.lastFix=Date.now();
-  const a=c.accuracy<=15?.7:c.accuracy<=35?.5:.35;
+  const a=c.accuracy<=15?.85:c.accuracy<=35?.65:.4;
   nav.la=nav.la==null?c.latitude:nav.la+(c.latitude-nav.la)*a;
   nav.ln=nav.ln==null?c.longitude:nav.ln+(c.longitude-nav.ln)*a;
   const la=nav.la,ln=nav.ln;
@@ -1478,7 +1478,7 @@ async function onPos(p){
     if(nav.smax-pr.s>20&&Date.now()-(nav.backAt||0)>30000){nav.backAt=Date.now();nav.smax=pr.s;nav.msg="Вы идёте в обратную сторону. Развернитесь.";nav.msgUntil=Date.now()+6000;say(nav.msg)}
   }else{
     nav.offN++;
-    if(!nav.near&&nav.offN>=3&&!nav.rerouting&&Date.now()-nav.lastRe>(nav.nRe?45000:25000)&&c.accuracy<=80){
+    if(!nav.near&&nav.offN>=2&&!nav.rerouting&&Date.now()-nav.lastRe>(nav.nRe?30000:12000)&&c.accuracy<=80){
       nav.lastRe=Date.now();nav.rerouting=true;nav.nRe=(nav.nRe||0)+1;navUI();
       const keep={nRe:nav.nRe,dbg:nav.dbg,nfix:nav.nfix};
       try{const rt=await fetchRoute(la,ln,o,{h:nav.hd,a:c.accuracy});if(!nav)return;setRoute(rt);nav.rest=null;nav.nRe=keep.nRe;nav.dbg=keep.dbg;nav.nfix=keep.nfix;nav.lastRe=Date.now();nav.msg="Маршрут пересчитан";nav.msgUntil=Date.now()+3000;say("Маршрут пересчитан")}
@@ -2004,6 +2004,35 @@ audioChunks=function(o,mode){
   sent.forEach(s=>{if((cur+s).length>170&&cur){chunks.push(cur);cur=s}else cur+=s});if(cur)chunks.push(cur);
   return chunks;
 }
+
+function trimWalk(){
+  if(!walkLine||!walkLine.getLatLngs||!walkLine.setLatLngs||nav.la==null)return;
+  if(!walkLine.__pts){
+    const ll=walkLine.getLatLngs();if(!ll||ll.length<2)return;
+    walkLine.__pts=ll.map(x=>Array.isArray(x)?x:[x.lat,x.lng]);walkLine.__cum=prepRoute(walkLine.__pts);walkLine.__s=0;
+  }
+  const P=walkLine.__pts,C=walkLine.__cum,s0=walkLine.__s;
+  const pr=project(nav.la,nav.ln,P,C,s0);
+  if(pr.off>60||pr.s<s0||pr.s>s0+400)return;
+  if(pr.s-s0<5)return;
+  walkLine.__s=pr.s;
+  let k=1;while(k<C.length&&C[k]<=pr.s)k++;
+  const rem=[[pr.la,pr.ln]].concat(P.slice(k));
+  if(rem.length<2)rem.push(P[P.length-1]);
+  walkLine.setLatLngs(rem);
+}
+trimRoute=function(){
+  if(!nav||nav.arrived||!nav.pts||!nav.cum||!userRoute||!userRoute.setLatLngs||nav.la==null)return;
+  const pr=project(nav.la,nav.ln,nav.pts,nav.cum,nav.s);
+  try{trimWalk()}catch(e){}
+  if(pr.off>400)return;
+  if(pr.off<=30&&meMarker&&meMarker.setLatLng){nav.pos=[pr.la,pr.ln];meMarker.setLatLng(nav.pos)}
+  let k=1;while(k<nav.cum.length&&nav.cum[k]<=pr.s)k++;
+  const rem=[[pr.la,pr.ln]].concat(nav.pts.slice(k));
+  if(rem.length<2)rem.push(nav.pts[nav.pts.length-1]);
+  if(pr.off>6)rem.unshift(nav.pos||[nav.la,nav.ln]);
+  userRoute.setLatLngs(rem);
+};
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;$("#s-map").appendChild(e);setTimeout(()=>e.remove(),1800)}
 
 /* ---------- navigation ---------- */
@@ -2227,7 +2256,7 @@ function renderSet(){
   <div class="panel" style="padding:2px 14px">
    <div class="srow"><span>Уведомления</span><button class="sw" role="switch" id="sn" aria-checked="${S.notif}" aria-label="Уведомления"></button></div>
    <div class="srow"><span>Проверять, что я на месте</span><button class="sw" role="switch" id="sg" aria-checked="${S.gps}" aria-label="Проверять, что я на месте"></button></div>
-   <div class="srow"><span>Версия приложения</span><span class="muted">49 · 07.12.2026</span></div>
+   <div class="srow"><span>Версия приложения</span><span class="muted">50 · 07.12.2026</span></div>
    <div class="srow"><span>Авторские права</span><span class="muted">© 2026 Богдан Жлобо</span></div>
    <div class="srow"><span>Тёмная тема</span><button class="sw" role="switch" id="st" aria-checked="${S.theme==="dark"}" aria-label="Тёмная тема"></button></div>
    <div class="srow" style="display:block"><span>Язык приложения</span><span style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="obtn" data-lang="ru" style="width:auto;padding:6px 12px;${LANGV==='ru'?'background:var(--cream);color:var(--cream-ink)':''}">Русский</button><button type="button" class="obtn" data-lang="be" style="width:auto;padding:6px 12px;${LANGV==='be'?'background:var(--cream);color:var(--cream-ink)':''}">Беларуская</button><button type="button" class="obtn" data-lang="en" style="width:auto;padding:6px 12px;${LANGV==='en'?'background:var(--cream);color:var(--cream-ink)':''}">English</button></span></div>
