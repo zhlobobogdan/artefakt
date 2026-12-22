@@ -2248,6 +2248,8 @@ const CSS62="\n:root #s-obj .hero,:root #s-quest .hero{border:2px solid #D9BE8A;
     return r;
   };
 }
+const CSS63="\n:root #s-map .logo{border:2px solid #D9BE8A;box-shadow:0 4px 14px rgba(0,0,0,.35)}\n:root #s-map .rbtn{border:2px solid #D9BE8A;box-shadow:0 3px 10px rgba(0,0,0,.35)}\n:root #s-map .srch{border:2px solid #D9BE8A;box-shadow:0 3px 10px rgba(0,0,0,.3)}\n:root #s-map .chip{border:1.5px solid #D9BE8A;box-shadow:0 2px 8px rgba(0,0,0,.3)}\n:root #s-map .chip[aria-pressed=\"true\"]{border-color:#D9BE8A}\n:root #s-map .card-b,:root #wbar.card-b{border:2px solid #D9BE8A;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.4)}\n:root .card-b .th{border:2px solid #D9BE8A;border-radius:14px}\n:root .card-b h2{letter-spacing:.2px}\n#cardb:before{content:\"\";position:absolute;left:18px;right:18px;top:-10px;height:14px;background:var(--belt60) repeat-x center;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}\n#cardb{overflow:visible}\n";
+{const st=document.createElement("style");st.id="st63";st.textContent=CSS63;document.head.appendChild(st);}
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;$("#s-map").appendChild(e);setTimeout(()=>e.remove(),1800)}
 
 /* ---------- navigation ---------- */
@@ -2472,7 +2474,7 @@ function renderSet(){
   <div class="panel" style="padding:2px 14px">
    <div class="srow"><span>Уведомления</span><button class="sw" role="switch" id="sn" aria-checked="${S.notif}" aria-label="Уведомления"></button></div>
    <div class="srow"><span>Проверять, что я на месте</span><button class="sw" role="switch" id="sg" aria-checked="${S.gps}" aria-label="Проверять, что я на месте"></button></div>
-   <div class="srow"><span>Версия приложения</span><span class="muted">62 · 07.12.2026</span></div>
+   <div class="srow"><span>Версия приложения</span><span class="muted">63 · 07.12.2026</span></div>
    <div class="srow"><span>Авторские права</span><span class="muted">© 2026 Богдан Жлобо</span></div>
    <div class="srow"><span>Тёмная тема</span><button class="sw" role="switch" id="st" aria-checked="${S.theme==="dark"}" aria-label="Тёмная тема"></button></div>
    <div class="srow" style="display:block"><span>Язык приложения</span><span style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="obtn" data-lang="ru" style="width:auto;padding:6px 12px;${LANGV==='ru'?'background:var(--cream);color:var(--cream-ink)':''}">Русский</button><button type="button" class="obtn" data-lang="be" style="width:auto;padding:6px 12px;${LANGV==='be'?'background:var(--cream);color:var(--cream-ink)':''}">Беларуская</button><button type="button" class="obtn" data-lang="en" style="width:auto;padding:6px 12px;${LANGV==='en'?'background:var(--cream);color:var(--cream-ink)':''}">English</button></span></div>
