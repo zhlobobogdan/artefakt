@@ -2226,6 +2226,17 @@ const CSS60="\n:root{--hero60:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQA
     return r;
   };
 }
+const CSS61="\n#s-hist>*:not(.hero60),#s-rec>*:not(.hero60),#s-set>*:not(.hero60){position:relative;z-index:1}\n#s-hist .head h1,#s-rec .head h1,#s-set .head h1{display:flex;align-items:center;gap:12px;flex:1;justify-content:center;text-shadow:0 2px 10px rgba(0,0,0,.6)}\n#s-hist .head h1:before,#s-hist .head h1:after,#s-rec .head h1:before,#s-rec .head h1:after,#s-set .head h1:before,#s-set .head h1:after{content:\"\";flex:1;height:1px;background:#D9BE8A;opacity:.6}\n#s-set .hero60,#s-rec .hero60{height:210px}\n.belt61{height:14px;margin:6px 0 10px;background:var(--belt60) repeat-x center;opacity:.9}\n:root #s-hist .tl .it{border:2px solid #D9BE8A;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.3)}\n:root #s-hist .tl{border-color:#D9BE8A}\n:root #s-rec .stack>.panel,:root #s-set>.panel{position:relative;overflow:hidden;border:2px solid #D9BE8A;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.3)}\n#s-rec .stack>.panel>*:not(.art61){position:relative;z-index:1}\n#s-rec .art61{position:absolute;z-index:0;right:0;top:0;height:120px;width:46%;background-size:cover;background-position:right center;opacity:.5;-webkit-mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 55%),linear-gradient(#000 60%,transparent);mask-composite:intersect;pointer-events:none}\n#s-rec .art61.fl{background:var(--flow60) right top/contain no-repeat;opacity:.55;width:30%}\n.orn61{display:flex;align-items:center;gap:10px;margin:14px 0 6px}\n.orn61:before,.orn61:after{content:\"\";flex:1;height:14px;background:var(--belt60) repeat-x center}\n.orn61 i{display:block;width:64px;height:64px;background:var(--flow60) center/contain no-repeat}\n";
+/* ---- v61: история, для вас, настройки ---- */
+{
+  const st=document.createElement("style");st.id="st61";st.textContent=CSS61;document.head.appendChild(st);
+  const hero=el=>{el.querySelectorAll(".hero60").forEach(x=>x.remove());const h=document.createElement("div");h.className="hero60";el.insertBefore(h,el.firstChild)};
+  const wrap=(name,fn)=>{const o=eval(name);eval(name+"=function(){const r=o.apply(this,arguments);try{fn()}catch(e){}return r}")};
+  wrap("renderHist",()=>{const el=document.querySelector("#s-hist");hero(el);const p=el.querySelector("p.muted");if(p)p.insertAdjacentHTML("afterend",'<div class="belt61"></div>')});
+  wrap("renderRec",()=>{const el=document.querySelector("#s-rec");hero(el);const arts=["var(--stork60)","var(--lion60)",null];
+    el.querySelectorAll(".stack>.panel").forEach((pn,i)=>{if(i>2)return;const a=document.createElement("div");a.className="art61"+(arts[i]?"":" fl");if(arts[i])a.style.backgroundImage=arts[i];pn.insertBefore(a,pn.firstChild)})});
+  wrap("renderSet",()=>{const el=document.querySelector("#s-set");hero(el);const rs=el.querySelector("#rs");if(rs)rs.insertAdjacentHTML("beforebegin",'<div class="orn61"><i></i></div>')});
+}
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;$("#s-map").appendChild(e);setTimeout(()=>e.remove(),1800)}
 
 /* ---------- navigation ---------- */
@@ -2450,7 +2461,7 @@ function renderSet(){
   <div class="panel" style="padding:2px 14px">
    <div class="srow"><span>Уведомления</span><button class="sw" role="switch" id="sn" aria-checked="${S.notif}" aria-label="Уведомления"></button></div>
    <div class="srow"><span>Проверять, что я на месте</span><button class="sw" role="switch" id="sg" aria-checked="${S.gps}" aria-label="Проверять, что я на месте"></button></div>
-   <div class="srow"><span>Версия приложения</span><span class="muted">60 · 07.12.2026</span></div>
+   <div class="srow"><span>Версия приложения</span><span class="muted">61 · 07.12.2026</span></div>
    <div class="srow"><span>Авторские права</span><span class="muted">© 2026 Богдан Жлобо</span></div>
    <div class="srow"><span>Тёмная тема</span><button class="sw" role="switch" id="st" aria-checked="${S.theme==="dark"}" aria-label="Тёмная тема"></button></div>
    <div class="srow" style="display:block"><span>Язык приложения</span><span style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="obtn" data-lang="ru" style="width:auto;padding:6px 12px;${LANGV==='ru'?'background:var(--cream);color:var(--cream-ink)':''}">Русский</button><button type="button" class="obtn" data-lang="be" style="width:auto;padding:6px 12px;${LANGV==='be'?'background:var(--cream);color:var(--cream-ink)':''}">Беларуская</button><button type="button" class="obtn" data-lang="en" style="width:auto;padding:6px 12px;${LANGV==='en'?'background:var(--cream);color:var(--cream-ink)':''}">English</button></span></div>
